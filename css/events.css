@@ -1,0 +1,28 @@
+.title-events{
+    color: #1e6197;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+.title-event{
+    color:  #3791bf;
+}
+.btn.btn-img{
+    background-color: #ec884e;
+}
+.save-event{
+    font-weight: 500;
+    font-size: 1.2rem;
+    background-color: #3791bf;
+
+}
+.add-events{
+    margin-top: 80px
+}
+/*SHOW EVENT*/
+.card-panel.show-events{
+     height: 400px;
+}
+.img_event{
+    max-width: 100%;
+    max-height: 250px;
+}

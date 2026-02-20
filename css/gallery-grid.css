@@ -1,0 +1,36 @@
+.tz-gallery .row .col-md-4{
+	position: relative;
+	overflow: hidden;
+}
+.tz-gallery .row .col-md-4:before{
+	content: '';
+    display: block;
+	padding-top:75%;
+}
+.tz-gallery .row .col-md-4 img{
+	position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 90%;
+    margin: auto;
+    margin-bottom: 32px;
+    right: 0;
+}
+.tz-gallery {
+    padding: 40px;
+}
+.tz-gallery img {
+    width: 100%;
+    margin-bottom: 30px;
+    transition: 0.2s ease-in-out;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.2);
+}
+.tz-gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+}
+.tz-gallery img {
+    border-radius: 4px;
+}
