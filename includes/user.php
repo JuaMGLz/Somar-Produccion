@@ -1,5 +1,6 @@
 <?php
-include_once 'conexion.php';
+// Usamos __DIR__ para asegurar que encuentre conexion.php sin importar desde dónde se llame
+include_once __DIR__ . '/conexion.php'; 
 
 if (!class_exists('User')) {
     class User {
@@ -7,18 +8,31 @@ if (!class_exists('User')) {
         private $username;
         private $puesto;
         private $marca;
+        private $db;
+
+        public function __construct() {
+            // Importamos la variable $pdo definida en conexion.php
+            global $pdo; 
+            
+            // Verificamos si la conexión existe, si no, lanzamos un error claro
+            if (!$pdo) {
+                die("Error: La variable de conexión \$pdo no está definida. Revisa includes/conexion.php");
+            }
+            $this->db = $pdo;
+        }
 
         public function userExists($user, $pass){
-            global $pdo;
-            $query = $pdo->prepare('SELECT * FROM usuarios WHERE username = :user AND password = :pass');
+            // Ahora usamos $this->db que ya tiene la conexión validada
+            $query = $this->db->prepare('SELECT * FROM usuarios WHERE username = :user AND password = :pass');
             $query->execute(['user' => $user, 'pass' => $pass]);
+            
             return $query->rowCount() > 0;
         }
 
         public function setUser($user){
-            global $pdo;
-            $query = $pdo->prepare('SELECT * FROM usuarios WHERE username = :user');
+            $query = $this->db->prepare('SELECT * FROM usuarios WHERE username = :user');
             $query->execute(['user' => $user]);
+            
             foreach ($query as $currentUser) {
                 $this->nombre   = $currentUser['nombre'];
                 $this->username = $currentUser['username'];
