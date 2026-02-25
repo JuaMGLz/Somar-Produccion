@@ -8,9 +8,9 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
     
-    <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/events.css">
-    <link rel="stylesheet" href="css/gallery-grid.css">
+    <link rel="stylesheet" href="/Somar/assets/css/home.css">
+    <link rel="stylesheet" href="/Somar/assets/css/events.css">
+    <link rel="stylesheet" href="/Somar/assets/css/gallery-grid.css">
 
     <?php if (isset($CURRENT_PAGE) && $CURRENT_PAGE == "Index") { ?>
         <meta name="description" content="Tracker In - Gestión de Promotoría" />

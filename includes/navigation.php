@@ -52,20 +52,30 @@ $menu_rutina = [
         padding: 32px 32px 0;
         margin-bottom: 8px;
     }
+
+    body {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    }
+
+    html {
+        margin-top: 0 !important;
+    }
+
+
 </style>
 
 <header>
     <div class="navbar-fixed">
         <nav class="white" role="navigation">
-            <div class="nav-wrapper container">
-                <a id="logo-container" href="home.php" class="brand-logo">
+                <a id="logo-container" href="/Somar/vistas/home.php" class="brand-logo">
                     <img src="https://mkt-in.com/wp-content/uploads/2023/01/cropped-Header_Logo_Wht-06-1.png" alt="Logo">
                 </a>
                 
                 <ul class="right hide-on-med-and-down">
-                    <li><a href="home.php" class="black-text bold-menu">Panel Principal</a></li>
+                    <li><a href="/Somar/vistas/home.php" class="black-text bold-menu">Panel Principal</a></li>
                     <li>
-                        <a href="includes/logout.php" class="red-text bold-menu" style="display: flex; align-items: center;">
+                        <a href="/Somar/includes/logout.php" class="red-text bold-menu" style="display: flex; align-items: center;">
                             <i class="material-icons left red-text">exit_to_app</i>Cerrar Sesi&oacute;n
                         </a>
                     </li>
@@ -80,12 +90,12 @@ $menu_rutina = [
         <li>
             <div class="user-view">
                 <div class="background blue darken-4"></div>
-                <a href="#user"><img class="circle" src="assets/images/user_avatar.png" onerror="this.src='https://ui-avatars.com/api/?name=<?php echo $user->getNombre(); ?>&background=random'"></a>
+                <a href="#user"><img class="circle" src="/Somar/assets/images/user_avatar.png" onerror="this.src='https://ui-avatars.com/api/?name=<?php echo $user->getNombre(); ?>&background=random'"></a>
                 <a href="#name"><span class="white-text name"><?php echo $user->getNombre(); ?></span></a>
                 <a href="#email"><span class="white-text email"><?php echo $user->getUser(); ?></span></a>
             </div>
         </li>
-        <li><a href="home.php"><i class="material-icons">dashboard</i>Inicio</a></li>
+        <li><a href="/Somar/vistas/home.php"><i class="material-icons">dashboard</i>Inicio</a></li>
         <li><div class="divider"></div></li>
 
         <?php 
@@ -98,14 +108,15 @@ $menu_rutina = [
                 echo "<li><a class='subheader'>$fase</a></li>";
                 foreach ($items as $archivo => $info) {
                     if (strpos($nav_permisos_safe, $archivo) !== false) {
-                        echo "<li><a href='$archivo'><i class='material-icons tiny'>{$info['icon']}</i>{$info['label']}</a></li>";
+                        $href = "/Somar/vistas/campo/" . $archivo;
+                        echo "<li><a href='$href'><i class='material-icons tiny'>{$info['icon']}</i>{$info['label']}</a></li>";
                     }
                 }
                 echo "<li><div class='divider'></div></li>";
             }
         }
         ?>
-        <li><a href="includes/logout.php" class="red-text"><i class="material-icons red-text">exit_to_app</i>Cerrar Sesi&oacute;n</a></li>
+        <li><a href="/Somar/includes/logout.php" class="red-text"><i class="material-icons red-text">exit_to_app</i>Cerrar Sesi&oacute;n</a></li>
     </ul>
 </header>
 

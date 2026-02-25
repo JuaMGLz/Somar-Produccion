@@ -1,27 +1,26 @@
 <?php
-include_once 'includes/conexion.php';
-include_once 'includes/user.php';
-include_once 'includes/user_session.php';
+require_once 'config/conexion.php';
+require_once 'core/user.php';
+require_once 'core/user_session.php';
 
 $userSession = new UserSession();
 $user = new User();
 
-if(isset($_SESSION['user'])){
+if (isset($_SESSION['user'])) {
     $user->setUser($userSession->getCurrentUser());
-    header("Location: home.php");
+    header("Location: vistas/home.php");  // <-- Cambiar a vistas/home.php
     exit();
-} else if(isset($_POST['username']) && isset($_POST['password'])){
-    
+} elseif (isset($_POST['username']) && isset($_POST['password'])) {
     $userForm = $_POST['username'];
     $passForm = $_POST['password'];
 
-    if($user->userExists($userForm, $passForm)){
+    if ($user->userExists($userForm, $passForm)) {
         $userSession->setCurrentUser($userForm);
         $user->setUser($userForm);
-        header("Location: home.php");
+        header("Location: vistas/home.php");  // <-- Cambiar a vistas/home.php
         exit();
     } else {
-        $errorLogin = "Usuario o contraseña incorrectos";
+        $errorLogin = "Usuario o contrase帽a incorrectos";  // <-- Corregir texto
         include_once 'vistas/login.php';
     }
 } else {

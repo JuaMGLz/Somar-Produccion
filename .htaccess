@@ -1,0 +1,32 @@
+RewriteEngine On
+RewriteBase /Somar/
+
+# Redirección legacy: fotoanaquel.php -> nueva ruta evidencias_antes.php
+RewriteRule ^vistas/fotoanaquel\.php$ vistas/campo/evidencias_antes.php [L,NC]
+
+# Normalizar minúsculas: /somar/... -> /Somar/...
+RewriteCond %{REQUEST_URI} ^/somar/(.*)$ [NC]
+RewriteRule ^somar/(.*)$ /Somar/$1 [L,NC]
+
+# Legacy inventario: inventario.php -> vistas/campo/inventarios.php
+RewriteRule ^vistas/inventario\.php$ vistas/campo/inventarios.php [L,NC]
+RewriteRule ^vistas/inventarios\.php$ vistas/campo/inventarios.php [L,NC]
+RewriteRule ^inventarios\.php$ vistas/campo/inventarios.php [L,NC]
+
+# Legacy gestión: mapear módulos del campo a nueva carpeta
+RewriteRule ^vistas/(agotados|precios|sos|competencia|pos)\.php$ vistas/campo/$1.php [L,NC]
+RewriteRule ^(agotados|precios|sos|competencia|pos)\.php$ vistas/campo/$1.php [L,NC]
+
+# Reportes específicos legacy
+RewriteRule ^vistas/reporte_inventario\.php$ vistas/campo/reporte_inventario.php [L,NC]
+RewriteRule ^vistas/reporte_ventas\.php$ vistas/campo/reporte_ventas.php [L,NC]
+
+# Root-level legacy to new tree
+RewriteRule ^asistencia\.php$ vistas/campo/asistencia.php [L,NC]
+RewriteRule ^salida\.php$ vistas/campo/salida.php [L,NC]
+RewriteRule ^reporte_ventas\.php$ vistas/campo/reporte_ventas.php [L,NC]
+RewriteRule ^ventas\.php$ vistas/campo/ventas.php [L,NC]
+RewriteRule ^reporte_exhibiciones\.php$ vistas/campo/reporte_exhibiciones.php [L,NC]
+RewriteRule ^exhibiciones\.php$ vistas/campo/exhibiciones.php [L,NC]
+RewriteRule ^como_voy\.php$ vistas/consultas/como_voy.php [L,NC]
+RewriteRule ^competencia\.php$ vistas/campo/competencia.php [L,NC]
